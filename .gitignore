@@ -5,3 +5,5 @@
 /.vs
 *.idb
 *.pdb
+/debug
+/release
