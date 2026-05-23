@@ -46,13 +46,15 @@
     <OutDir>.\</OutDir>
     <IntDir>tmp\obj\debug_shared\</IntDir>
     <IgnoreImportLibrary>true</IgnoreImportLibrary>
-    <IncludePath>T:\dev\freeglut-2.8.1\include\GL;$(IncludePath)</IncludePath>
+    <IncludePath>T:\Dev\freeglut-2.8.1\include\GL;$(IncludePath)</IncludePath>
+    <LibraryPath>T:\Dev\freeglut-2.8.1\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <OutDir>.\</OutDir>
     <IntDir>tmp\obj\release_shared\</IntDir>
     <IgnoreImportLibrary>true</IgnoreImportLibrary>
-    <IncludePath>T:\dev\freeglut-2.8.1\include\GL;$(IncludePath)</IncludePath>
+    <IncludePath>T:\Dev\freeglut-2.8.1\include\GL;$(IncludePath)</IncludePath>
+    <LibraryPath>T:\Dev\freeglut-2.8.1\lib;$(VC_LibraryPath_x86);$(WindowsSDK_LibraryPath_x86)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <Midl>
