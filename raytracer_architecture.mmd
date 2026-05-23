@@ -1,0 +1,87 @@
+flowchart TD
+    %% ===== SETUP PHASE =====
+    subgraph SETUP["SETUP PHASE (main thread)"]
+        A[EngineWidget<br/>OpenGL scene + camera] --> B[RayTracer constructor]
+        B --> B1[Copy modelView / projection / viewport matrices]
+        B --> B2[Read scene objects + bounding box]
+        B --> B3[Parse render parameters<br/>samples, AO, DOF, shadows, etc.]
+        B2 --> C[Build VoxelStepper<br/>uniform 3D grid]
+        C --> C1[For each object: insert into<br/>every grid cell its AABB overlaps]
+    end
+
+    %% ===== DISPATCH =====
+    subgraph DISPATCH["WORK DISPATCH"]
+        D[calculateImage w,h] --> D1{Progressive<br/>mode?}
+        D1 -->|Yes| D2[maxUnits = aaSamples^2<br/>1 unit = 1 full-image pass<br/>ProgressiveStratifiedSampler]
+        D1 -->|No| D3[maxUnits = image width<br/>1 unit = 1 pixel column<br/>StratifiedSampler]
+        D2 --> E
+        D3 --> E
+        E[Unproject screen corners<br/>to get frontStart/backStart rays]
+        E --> F[Spawn N RenderThreads<br/>N = QThread::idealThreadCount]
+        F --> G[Atomic counters:<br/>nextUnit / completedUnits]
+    end
+
+    %% ===== THREAD LOOP =====
+    subgraph THREAD["EACH RENDER THREAD (parallel)"]
+        H[run loop] --> H1[unit = nextUnit.increase]
+        H1 --> H2{unit ≤<br/>maxUnits?}
+        H2 -->|No| H3[Thread exits]
+        H2 -->|Yes| H4{task type}
+        H4 -->|Raytrace| I[raytrace column x:<br/>for each y, AA-sample,<br/>average, write column]
+        H4 -->|Progressive| J[raytraceProgressive:<br/>one sample per pixel<br/>splat through filter]
+        I --> K[ProgressiveOutput.addColumn<br/>mutex-locked]
+        J --> L[ProgressiveOutput.addIteration<br/>mutex-locked color+weight accum]
+        K --> M[completedUnits.increase]
+        L --> M
+        M --> H1
+    end
+
+    %% ===== RAY CAST CORE =====
+    subgraph RAYCAST["rayCast (recursive, per ray)"]
+        N[rayCastPixel x,y] --> N1{DOF<br/>enabled?}
+        N1 -->|No| N2[Build primary ray<br/>start to end]
+        N1 -->|Yes| N3[Jitter origin on lens disk<br/>aim through focal point]
+        N2 --> O
+        N3 --> O
+        O[VoxelStepper.setupRay] --> P[Get cell's object list]
+        P --> Q[Test ray vs each object<br/>track closest hit]
+        Q --> R{Hit inside<br/>this cell?}
+        R -->|No| S[advance to next cell<br/>3D-DDA step] --> P
+        R -->|Yes| T[Shade hit point]
+        T --> T1[Diffuse + Specular<br/>Phong model]
+        T --> T2{useShadows?}
+        T2 -->|Yes| T3[Cast shadow ray<br/>toward light] --> T1
+        T --> T4{level == 0?}
+        T4 -->|Yes| T5[Cast aoSamples^2 AO rays<br/>over hemisphere] --> T1
+        T1 --> U{reflection<br/>or alpha < 1?}
+        U -->|Yes| V[Recurse: rayCast<br/>level + 1] --> U
+        U -->|No| W[Return shaded color]
+    end
+
+    %% ===== OUTPUT =====
+    subgraph OUTPUT["OUTPUT (main thread polling)"]
+        X[Main thread waits on<br/>completedUnits.wait] --> X1{All units<br/>done?}
+        X1 -->|No, GUI mode| X2[Snapshot getImage<br/>show in viewport] --> X
+        X1 -->|Yes| Y[Final getImage:<br/>color / weight<br/>tonemap + clip<br/>encode to QImage]
+    end
+
+    %% ===== CROSS-LINKS =====
+    C1 -.->|grid ready| O
+    G -.->|work queue| H1
+    F --> H
+    J -.->|invokes per pixel| N
+    I -.->|invokes per pixel| N
+    G --> X
+
+    %% ===== STYLING =====
+    classDef setup fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    classDef dispatch fill:#fff3e0,stroke:#e65100,color:#bf360c
+    classDef thread fill:#f3e5f5,stroke:#6a1b9a,color:#4a148c
+    classDef raycast fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    classDef output fill:#fce4ec,stroke:#ad1457,color:#880e4f
+
+    class A,B,B1,B2,B3,C,C1 setup
+    class D,D1,D2,D3,E,F,G dispatch
+    class H,H1,H2,H3,H4,I,J,K,L,M thread
+    class N,N1,N2,N3,O,P,Q,R,S,T,T1,T2,T3,T4,T5,U,V,W raycast
+    class X,X1,X2,Y output
