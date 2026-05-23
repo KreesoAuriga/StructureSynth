@@ -1,0 +1,482 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="SyntopiaCore">
+      <UniqueIdentifier>{0dd57341-b93b-47f8-b66b-48f55f30dea4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SyntopiaCore\Logging">
+      <UniqueIdentifier>{f5531ea2-afb2-4c67-b87d-8b02982b6881}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SyntopiaCore\GLEngine">
+      <UniqueIdentifier>{c1635f5d-17e5-4bdc-85ce-e11d6513d72b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SyntopiaCore\GLEngine\Raytracer">
+      <UniqueIdentifier>{4d7e6087-4e84-4121-a127-e2455ee1fca8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SyntopiaCore\Math">
+      <UniqueIdentifier>{c9d7c521-b97d-4229-8b63-d27fa68915c4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SyntopiaCore\Exceptions">
+      <UniqueIdentifier>{36c9dc65-a78d-4a0e-8ec4-aa6ab758985d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SyntopiaCore\Misc">
+      <UniqueIdentifier>{18a382b7-e228-4275-8834-7cbe1ad3e0f5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SyntopiaCore\ThirdPartyCode">
+      <UniqueIdentifier>{e9a75fa9-4b9a-4a5d-a215-01582388cee1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Generated Files">
+      <UniqueIdentifier>{f952d3b4-226c-40bb-a523-c7dab87abd3e}</UniqueIdentifier>
+      <Extensions>cpp;c;cxx;moc;h;qrc;def;odl;idl;res</Extensions>
+    </Filter>
+    <Filter Include="StructureSynth">
+      <UniqueIdentifier>{7c0453f3-859f-49c6-8118-6c7cf2a39d1b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="StructureSynth\GUI">
+      <UniqueIdentifier>{2951e499-0369-4fd2-be57-1d89da9f7f5b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="StructureSynth\Parser">
+      <UniqueIdentifier>{56c45db5-d19b-449c-a98e-00ae75e7ff98}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="StructureSynth\Model">
+      <UniqueIdentifier>{3b6dcc8f-5239-4215-b9b4-ef157601e998}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="StructureSynth\Model\Rendering">
+      <UniqueIdentifier>{15ec3145-337e-46a1-9031-94b2fe0cfce9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="StructureSynth\JavaScriptSupport">
+      <UniqueIdentifier>{deed15d1-08f0-4b81-8589-cb7748f4eb20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{05bf1963-9be2-4224-88bb-b7a26699a5ac}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="SyntopiaCore\Logging\ListWidgetLogger.cpp">
+      <Filter>SyntopiaCore\Logging</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\Logging\Logging.cpp">
+      <Filter>SyntopiaCore\Logging</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\GLEngine\Box.cpp">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\GLEngine\Dot.cpp">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\GLEngine\EngineWidget.cpp">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\GLEngine\Grid.cpp">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\GLEngine\Line.cpp">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\GLEngine\Mesh.cpp">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\release_shared\moc_EngineWidget.cpp">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\GLEngine\Object3D.cpp">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\GLEngine\RaytraceTriangle.cpp">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\GLEngine\Sphere.cpp">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\GLEngine\Triangle.cpp">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\GLEngine\Raytracer\AtomicCounter.cpp">
+      <Filter>SyntopiaCore\GLEngine\Raytracer</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\GLEngine\Raytracer\RayTracer.cpp">
+      <Filter>SyntopiaCore\GLEngine\Raytracer</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\GLEngine\Raytracer\RenderThread.cpp">
+      <Filter>SyntopiaCore\GLEngine\Raytracer</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\GLEngine\Raytracer\Sampler.cpp">
+      <Filter>SyntopiaCore\GLEngine\Raytracer</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\GLEngine\Raytracer\VoxelStepper.cpp">
+      <Filter>SyntopiaCore\GLEngine\Raytracer</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\Math\Matrix4.cpp">
+      <Filter>SyntopiaCore\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\Math\Random.cpp">
+      <Filter>SyntopiaCore\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\Math\Vector3.cpp">
+      <Filter>SyntopiaCore\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\Misc\ColorUtils.cpp">
+      <Filter>SyntopiaCore\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\Misc\MiniParser.cpp">
+      <Filter>SyntopiaCore\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\Misc\Persistence.cpp">
+      <Filter>SyntopiaCore\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="SyntopiaCore\Misc\Version.cpp">
+      <Filter>SyntopiaCore\Misc</Filter>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\release_shared\moc_Builder.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\debug_shared\moc_Builder.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\release_shared\moc_Debug.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\debug_shared\moc_Debug.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\debug_shared\moc_MainWindow.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\release_shared\moc_MainWindow.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\moc_TemplateExportDialog.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tmp\rcc\debug_shared\qrc_StructureSynth.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tmp\rcc\release_shared\qrc_StructureSynth.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\rmoc_VariableEditor.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Main.cpp">
+      <Filter>StructureSynth</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\GUI\MainWindow.cpp">
+      <Filter>StructureSynth\GUI</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\GUI\TemplateExportDialog.cpp">
+      <Filter>StructureSynth\GUI</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\GUI\VariableEditor.cpp">
+      <Filter>StructureSynth\GUI</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Parser\EisenParser.cpp">
+      <Filter>StructureSynth\Parser</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Parser\Preprocessor.cpp">
+      <Filter>StructureSynth\Parser</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Parser\Tokenizer.cpp">
+      <Filter>StructureSynth\Parser</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\Action.cpp">
+      <Filter>StructureSynth\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\AmbiguousRule.cpp">
+      <Filter>StructureSynth\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\Builder.cpp">
+      <Filter>StructureSynth\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\ColorPool.cpp">
+      <Filter>StructureSynth\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\CustomRule.cpp">
+      <Filter>StructureSynth\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\ExecutionStack.cpp">
+      <Filter>StructureSynth\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\PrimitiveClass.cpp">
+      <Filter>StructureSynth\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\PrimitiveRule.cpp">
+      <Filter>StructureSynth\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\RandomStreams.cpp">
+      <Filter>StructureSynth\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\Rule.cpp">
+      <Filter>StructureSynth\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\RuleRef.cpp">
+      <Filter>StructureSynth\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\RuleSet.cpp">
+      <Filter>StructureSynth\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\State.cpp">
+      <Filter>StructureSynth\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\Transformation.cpp">
+      <Filter>StructureSynth\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\TransformationLoop.cpp">
+      <Filter>StructureSynth\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\Rendering\ObjRenderer.cpp">
+      <Filter>StructureSynth\Model\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\Rendering\OpenGLRenderer.cpp">
+      <Filter>StructureSynth\Model\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\Rendering\Renderer.cpp">
+      <Filter>StructureSynth\Model\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\Model\Rendering\TemplateRenderer.cpp">
+      <Filter>StructureSynth\Model\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\JavaScriptSupport\Debug.cpp">
+      <Filter>StructureSynth\JavaScriptSupport</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\JavaScriptSupport\JavaScriptBuilder.cpp">
+      <Filter>StructureSynth\JavaScriptSupport</Filter>
+    </ClCompile>
+    <ClCompile Include="StructureSynth\JavaScriptSupport\JavaScriptParser.cpp">
+      <Filter>StructureSynth\JavaScriptSupport</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="SyntopiaCore\Logging\ListWidgetLogger.h">
+      <Filter>SyntopiaCore\Logging</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\Logging\Logging.h">
+      <Filter>SyntopiaCore\Logging</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\GLEngine\Box.h">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\GLEngine\Dot.h">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\GLEngine\Grid.h">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\GLEngine\Line.h">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\GLEngine\Mesh.h">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\GLEngine\Object3D.h">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\GLEngine\RaytraceTriangle.h">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\GLEngine\Sphere.h">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\GLEngine\Triangle.h">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\GLEngine\Raytracer\AtomicCounter.h">
+      <Filter>SyntopiaCore\GLEngine\Raytracer</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\GLEngine\Raytracer\ProgressiveOutput.h">
+      <Filter>SyntopiaCore\GLEngine\Raytracer</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\GLEngine\Raytracer\RayTracer.h">
+      <Filter>SyntopiaCore\GLEngine\Raytracer</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\GLEngine\Raytracer\RenderThread.h">
+      <Filter>SyntopiaCore\GLEngine\Raytracer</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\GLEngine\Raytracer\Sampler.h">
+      <Filter>SyntopiaCore\GLEngine\Raytracer</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\GLEngine\Raytracer\VoxelStepper.h">
+      <Filter>SyntopiaCore\GLEngine\Raytracer</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\Math\Matrix4.h">
+      <Filter>SyntopiaCore\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\Math\Random.h">
+      <Filter>SyntopiaCore\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\Math\Vector3.h">
+      <Filter>SyntopiaCore\Math</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\Exceptions\Exception.h">
+      <Filter>SyntopiaCore\Exceptions</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\Misc\ColorUtils.h">
+      <Filter>SyntopiaCore\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\Misc\MiniParser.h">
+      <Filter>SyntopiaCore\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\Misc\Persistence.h">
+      <Filter>SyntopiaCore\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="SyntopiaCore\Misc\Version.h">
+      <Filter>SyntopiaCore\Misc</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdPartyCode\MersenneTwister\MersenneTwister.h">
+      <Filter>SyntopiaCore\ThirdPartyCode</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Parser\EisenParser.h">
+      <Filter>StructureSynth\Parser</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Parser\Preprocessor.h">
+      <Filter>StructureSynth\Parser</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Parser\Tokenizer.h">
+      <Filter>StructureSynth\Parser</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\Action.h">
+      <Filter>StructureSynth\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\AmbiguousRule.h">
+      <Filter>StructureSynth\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\Builder.h">
+      <Filter>StructureSynth\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\ColorPool.h">
+      <Filter>StructureSynth\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\CustomRule.h">
+      <Filter>StructureSynth\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\ExecutionStack.h">
+      <Filter>StructureSynth\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\PrimitiveClass.h">
+      <Filter>StructureSynth\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\PrimitiveRule.h">
+      <Filter>StructureSynth\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\RandomStreams.h">
+      <Filter>StructureSynth\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\Rule.h">
+      <Filter>StructureSynth\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\RuleRef.h">
+      <Filter>StructureSynth\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\RuleSet.h">
+      <Filter>StructureSynth\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\State.h">
+      <Filter>StructureSynth\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\Transformation.h">
+      <Filter>StructureSynth\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\TransformationLoop.h">
+      <Filter>StructureSynth\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\Rendering\ObjRenderer.h">
+      <Filter>StructureSynth\Model\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\Rendering\OpenGLRenderer.h">
+      <Filter>StructureSynth\Model\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\Rendering\Renderer.h">
+      <Filter>StructureSynth\Model\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="StructureSynth\Model\Rendering\TemplateRenderer.h">
+      <Filter>StructureSynth\Model\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>Resource Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="images\agt_internet.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="images\copy.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="images\cut.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="images\documentinfo.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="images\exit.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="images\fileclose.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="images\filesaveas.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="images\folder.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="images\mail_new.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="images\new.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="images\open.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="images\paste.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="images\render.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="images\save.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="images\structuresynth.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="structuresynth.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="bugs.txt" />
+    <Text Include="BuildProcedure.txt" />
+    <Text Include="changelog.txt" />
+    <Text Include="notes.txt" />
+    <Text Include="roadmap.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="SyntopiaCore\GLEngine\EngineWidget.h">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </CustomBuild>
+    <CustomBuild Include="StructureSynth.qrc">
+      <Filter>Generated Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="StructureSynth\GUI\MainWindow.h">
+      <Filter>StructureSynth\GUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="StructureSynth\GUI\TemplateExportDialog.h">
+      <Filter>StructureSynth\GUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="StructureSynth\GUI\VariableEditor.h">
+      <Filter>StructureSynth\GUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="StructureSynth\JavaScriptSupport\Debug.h">
+      <Filter>StructureSynth\JavaScriptSupport</Filter>
+    </CustomBuild>
+    <CustomBuild Include="StructureSynth\JavaScriptSupport\JavaScriptBuilder.h">
+      <Filter>StructureSynth\JavaScriptSupport</Filter>
+    </CustomBuild>
+    <CustomBuild Include="StructureSynth\JavaScriptSupport\JavaScriptParser.h">
+      <Filter>StructureSynth\JavaScriptSupport</Filter>
+    </CustomBuild>
+  </ItemGroup>
+</Project>

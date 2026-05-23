@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{D41D8CD9-8F00-3204-A980-0998ECF8427E}</ProjectGuid>
+    <RootNamespace>StructureSynth</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseOfMfc>false</UseOfMfc>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseOfMfc>false</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC71.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>17.0.36220.23</_ProjectFileVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>.\</OutDir>
+    <IntDir>tmp\obj\debug_shared\</IntDir>
+    <IgnoreImportLibrary>true</IgnoreImportLibrary>
+    <IncludePath>T:\dev\freeglut-2.8.1\include\GL;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>.\</OutDir>
+    <IntDir>tmp\obj\release_shared\</IntDir>
+    <IgnoreImportLibrary>true</IgnoreImportLibrary>
+    <IncludePath>T:\dev\freeglut-2.8.1\include\GL;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Midl>
+      <WarningLevel>0</WarningLevel>
+      <DefaultCharType>Unsigned</DefaultCharType>
+      <EnableErrorChecks>None</EnableErrorChecks>
+    </Midl>
+    <ClCompile>
+      <AdditionalOptions>-Zm200 -EHsc %(AdditionalOptions)</AdditionalOptions>
+      <Optimization>Disabled</Optimization>
+      <AdditionalIncludeDirectories>$(QT4DIR)\include\QtScript;$(QT4DIR)\include\QtCore;$(QT4DIR)\include\QtXml;$(QT4DIR)\include\QtGui;$(QT4DIR)\include\QtOpenGL;$(QT4DIR)\include;$(QT4DIR)\include\ActiveQt;tmp\moc\debug_shared;.;$(QT4DIR)\mkspecs\win32-msvc2005;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_WINDOWS;UNICODE;QT_LARGEFILE_SUPPORT;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;QT_DLL;QT_OPENGL_LIB;QT_GUI_LIB;QT_CORE_LIB;QT_THREAD_SUPPORT;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessToFile>false</PreprocessToFile>
+      <PreprocessSuppressLineNumbers>false</PreprocessSuppressLineNumbers>
+      <MinimalRebuild>true</MinimalRebuild>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <AssemblerListingLocation>tmp\obj\debug_shared\</AssemblerListingLocation>
+      <ObjectFileName>tmp\obj\debug_shared\</ObjectFileName>
+      <ProgramDataBaseFileName>.\</ProgramDataBaseFileName>
+      <WarningLevel>Level3</WarningLevel>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+    <Link>
+      <AdditionalDependencies>QtScriptd4.lib;opengl32.lib;glu32.lib;gdi32.lib;user32.lib;qtmaind.lib;QtGuid4.lib;QtCored4.lib;QtOpenGLd4.lib;QtXmld4.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>debug\StructureSynth.exe</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <AdditionalLibraryDirectories>$(QT4DIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile />
+      <SubSystem>Windows</SubSystem>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention />
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Midl>
+      <WarningLevel>0</WarningLevel>
+      <DefaultCharType>Unsigned</DefaultCharType>
+      <EnableErrorChecks>None</EnableErrorChecks>
+    </Midl>
+    <ClCompile>
+      <AdditionalOptions>-Zm200 -EHsc %(AdditionalOptions)</AdditionalOptions>
+      <Optimization>MaxSpeed</Optimization>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <WholeProgramOptimization>true</WholeProgramOptimization>
+      <AdditionalIncludeDirectories>$(QT4DIR)\include\QtScript;$(QT4DIR)\include\QtCore;$(QT4DIR)\include\QtXml;$(QT4DIR)\include\QtGui;$(QT4DIR)\include;$(QT4DIR)\include\ActiveQt;tmp\moc\debug_shared;.;$(QT4DIR)\mkspecs\win32-msvc2005;$(QT4DIR)\include\QtOpenGL;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;UNICODE;QT_LARGEFILE_SUPPORT;WIN32;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;QT_DLL;QT_NO_DEBUG;QT_GUI_LIB;QT_CORE_LIB;QT_THREAD_SUPPORT;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessToFile>false</PreprocessToFile>
+      <PreprocessSuppressLineNumbers>false</PreprocessSuppressLineNumbers>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <EnableEnhancedInstructionSet>StreamingSIMDExtensions2</EnableEnhancedInstructionSet>
+      <FloatingPointModel>Fast</FloatingPointModel>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <AssemblerListingLocation>tmp\obj\release_shared\</AssemblerListingLocation>
+      <ObjectFileName>tmp\obj\release_shared\</ObjectFileName>
+      <ProgramDataBaseFileName>.\</ProgramDataBaseFileName>
+      <WarningLevel>Level4</WarningLevel>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <DebugInformationFormat />
+      <DisableSpecificWarnings>4127;4512;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+    <Link>
+      <AdditionalDependencies>QtScript4.lib;opengl32.lib;glu32.lib;gdi32.lib;user32.lib;qtmain.lib;QtGui4.lib;QtCore4.lib;QtOpenGL4.lib;QtXml4.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>release\StructureSynth.exe</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <AdditionalLibraryDirectories>$(QT4DIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <ProgramDatabaseFile />
+      <SubSystem>Windows</SubSystem>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention />
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="StructureSynth\GUI\MainWindow.cpp" />
+    <ClCompile Include="StructureSynth\GUI\TemplateExportDialog.cpp" />
+    <ClCompile Include="StructureSynth\GUI\VariableEditor.cpp" />
+    <ClCompile Include="StructureSynth\JavaScriptSupport\Debug.cpp" />
+    <ClCompile Include="StructureSynth\JavaScriptSupport\JavaScriptBuilder.cpp" />
+    <ClCompile Include="StructureSynth\JavaScriptSupport\JavaScriptParser.cpp" />
+    <ClCompile Include="StructureSynth\Model\Action.cpp" />
+    <ClCompile Include="StructureSynth\Model\AmbiguousRule.cpp" />
+    <ClCompile Include="StructureSynth\Model\Builder.cpp" />
+    <ClCompile Include="StructureSynth\Model\ColorPool.cpp" />
+    <ClCompile Include="StructureSynth\Model\CustomRule.cpp" />
+    <ClCompile Include="StructureSynth\Model\ExecutionStack.cpp" />
+    <ClCompile Include="StructureSynth\Model\PrimitiveClass.cpp" />
+    <ClCompile Include="StructureSynth\Model\PrimitiveRule.cpp" />
+    <ClCompile Include="StructureSynth\Model\RandomStreams.cpp" />
+    <ClCompile Include="StructureSynth\Model\Rendering\ObjRenderer.cpp" />
+    <ClCompile Include="StructureSynth\Model\Rendering\OpenGLRenderer.cpp" />
+    <ClCompile Include="StructureSynth\Model\Rendering\Renderer.cpp" />
+    <ClCompile Include="StructureSynth\Model\Rendering\TemplateRenderer.cpp" />
+    <ClCompile Include="StructureSynth\Model\Rule.cpp" />
+    <ClCompile Include="StructureSynth\Model\RuleRef.cpp" />
+    <ClCompile Include="StructureSynth\Model\RuleSet.cpp" />
+    <ClCompile Include="StructureSynth\Model\State.cpp" />
+    <ClCompile Include="StructureSynth\Model\Transformation.cpp" />
+    <ClCompile Include="StructureSynth\Model\TransformationLoop.cpp" />
+    <ClCompile Include="StructureSynth\Parser\EisenParser.cpp" />
+    <ClCompile Include="StructureSynth\Parser\Preprocessor.cpp" />
+    <ClCompile Include="StructureSynth\Parser\Tokenizer.cpp" />
+    <ClCompile Include="SyntopiaCore\GLEngine\Box.cpp" />
+    <ClCompile Include="SyntopiaCore\GLEngine\Dot.cpp" />
+    <ClCompile Include="SyntopiaCore\GLEngine\EngineWidget.cpp" />
+    <ClCompile Include="SyntopiaCore\GLEngine\Grid.cpp" />
+    <ClCompile Include="SyntopiaCore\GLEngine\Line.cpp" />
+    <ClCompile Include="SyntopiaCore\GLEngine\Mesh.cpp" />
+    <ClCompile Include="SyntopiaCore\GLEngine\Object3D.cpp" />
+    <ClCompile Include="SyntopiaCore\GLEngine\Raytracer\AtomicCounter.cpp" />
+    <ClCompile Include="SyntopiaCore\GLEngine\Raytracer\RayTracer.cpp" />
+    <ClCompile Include="SyntopiaCore\GLEngine\Raytracer\RenderThread.cpp" />
+    <ClCompile Include="SyntopiaCore\GLEngine\Raytracer\Sampler.cpp" />
+    <ClCompile Include="SyntopiaCore\GLEngine\Raytracer\VoxelStepper.cpp" />
+    <ClCompile Include="SyntopiaCore\GLEngine\RaytraceTriangle.cpp" />
+    <ClCompile Include="SyntopiaCore\GLEngine\Sphere.cpp" />
+    <ClCompile Include="SyntopiaCore\GLEngine\Triangle.cpp" />
+    <ClCompile Include="SyntopiaCore\Logging\ListWidgetLogger.cpp" />
+    <ClCompile Include="SyntopiaCore\Logging\Logging.cpp" />
+    <ClCompile Include="SyntopiaCore\Math\Matrix4.cpp" />
+    <ClCompile Include="SyntopiaCore\Math\Random.cpp" />
+    <ClCompile Include="SyntopiaCore\Math\Vector3.cpp" />
+    <ClCompile Include="SyntopiaCore\Misc\ColorUtils.cpp" />
+    <ClCompile Include="SyntopiaCore\Misc\MiniParser.cpp" />
+    <ClCompile Include="SyntopiaCore\Misc\Persistence.cpp" />
+    <ClCompile Include="SyntopiaCore\Misc\Version.cpp" />
+    <ClCompile Include="tmp\moc\debug_shared\moc_Builder.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\debug_shared\moc_Debug.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\debug_shared\moc_MainWindow.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\moc_TemplateExportDialog.cpp" />
+    <ClCompile Include="tmp\moc\release_shared\moc_Builder.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\release_shared\moc_Debug.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\release_shared\moc_EngineWidget.cpp" />
+    <ClCompile Include="tmp\moc\release_shared\moc_MainWindow.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\rmoc_VariableEditor.cpp" />
+    <ClCompile Include="tmp\rcc\debug_shared\qrc_StructureSynth.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="tmp\rcc\release_shared\qrc_StructureSynth.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ObjectFileName Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(IntDir)%(Filename)1.obj</ObjectFileName>
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(IntDir)%(Filename)1.xdc</XMLDocumentationFileName>
+      <ObjectFileName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(IntDir)%(Filename)1.obj</ObjectFileName>
+      <XMLDocumentationFileName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(IntDir)%(Filename)1.xdc</XMLDocumentationFileName>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="resource.h" />
+    <CustomBuild Include="StructureSynth\GUI\MainWindow.h">
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Moc%27ing MainWindow</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(QT4DIR)\bin\moc.exe -DNDEBUG -D_WINDOWS -DUNICODE -DQT_LARGEFILE_SUPPORT -DWIN32 -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE -DQT_DLL -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_THREAD_SUPPORT  -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include" -I "$(QT4DIR)\include\ActiveQt" -I "tmp\moc\debug_shared" -I "." -I"$(QT4DIR)\mkspecs\win32-msvc2005" StructureSynth/GUI/MainWindow.h -o tmp\moc\debug_shared\moc_MainWindow.cpp
+</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">tmp\moc\debug_shared\moc_MainWindow.cpp;%(Outputs)</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Moc%27ing MainWindow</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(QT4DIR)\bin\moc.exe -DNDEBUG -D_WINDOWS -DUNICODE -DQT_LARGEFILE_SUPPORT -DWIN32 -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE -DQT_DLL -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_THREAD_SUPPORT  -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include" -I "$(QT4DIR)\include\ActiveQt" -I "tmp\moc\debug_release" -I "." -I"$(QT4DIR)\mkspecs\win32-msvc2005" StructureSynth/GUI/MainWindow.h -o tmp\moc\release_shared\moc_MainWindow.cpp
+</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">tmp\moc\release_shared\moc_MainWindow.cpp;%(Outputs)</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="StructureSynth\GUI\TemplateExportDialog.h">
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">moc_TemplateExportDialog.cpp</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(QT4DIR)\bin\moc.exe -DNDEBUG -D_WINDOWS -DUNICODE -DQT_LARGEFILE_SUPPORT -DWIN32 -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE -DQT_DLL -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_THREAD_SUPPORT  -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include" -I "$(QT4DIR)\include\ActiveQt" -I "tmp\moc" -I "." -I"$(QT4DIR)\mkspecs\win32-msvc2005" StructureSynth/GUI/TemplateExportDialog.h -o tmp\moc\moc_TemplateExportDialog.cpp
+</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">tmp\moc\moc_TemplateExportDialog.cpp;%(Outputs)</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">moc_TemplateExportDialog</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(QT4DIR)\bin\moc.exe -DNDEBUG -D_WINDOWS -DUNICODE -DQT_LARGEFILE_SUPPORT -DWIN32 -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE -DQT_DLL -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_THREAD_SUPPORT  -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include" -I "$(QT4DIR)\include\ActiveQt" -I "tmp\moc" -I "." -I"$(QT4DIR)\mkspecs\win32-msvc2005" StructureSynth/GUI/TemplateExportDialog.h -o tmp\moc\moc_TemplateExportDialog.cpp
+</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">tmp\moc\moc_TemplateExportDialog.cpp;%(Outputs)</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="StructureSynth\GUI\VariableEditor.h">
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">moc variableEditor</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(QT4DIR)\bin\moc.exe -DNDEBUG -D_WINDOWS -DUNICODE -DQT_LARGEFILE_SUPPORT -DWIN32 -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE -DQT_DLL -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_THREAD_SUPPORT  -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include" -I "$(QT4DIR)\include\ActiveQt" -I "tmp\moc" -I "." -I"$(QT4DIR)\mkspecs\win32-msvc2005" StructureSynth/GUI/VariableEditor.h -o tmp\moc\rmoc_VariableEditor.cpp
+</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">tmp\moc\rmoc_VariableEditor.cpp;%(Outputs)</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">moc variableEditor</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(QT4DIR)\bin\moc.exe -DNDEBUG -D_WINDOWS -DUNICODE -DQT_LARGEFILE_SUPPORT -DWIN32 -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE -DQT_DLL -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_THREAD_SUPPORT  -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include" -I "$(QT4DIR)\include\ActiveQt" -I "tmp\moc" -I "." -I"$(QT4DIR)\mkspecs\win32-msvc2005" StructureSynth/GUI/VariableEditor.h -o tmp\moc\rmoc_VariableEditor.cpp
+</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">tmp\moc\rmoc_VariableEditor.cpp;%(Outputs)</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="StructureSynth\JavaScriptSupport\Debug.h">
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Mocing Debug</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(QT4DIR)\bin\moc.exe -DNDEBUG -D_WINDOWS -DUNICODE -DQT_LARGEFILE_SUPPORT -DWIN32 -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE -DQT_DLL -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_THREAD_SUPPORT  -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include" -I "$(QT4DIR)\include\ActiveQt" -I "tmp\moc\debug_shared" -I "." -I"$(QT4DIR)\mkspecs\win32-msvc2005" StructureSynth\JavaScriptSupport\Debug.h -o tmp\moc\debug_shared\moc_Debug.cpp
+</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">tmp\moc\debug_shared\moc_Debug.cpp;%(Outputs)</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Mocing Debug (for Release)</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(QT4DIR)\bin\moc.exe -DNDEBUG -D_WINDOWS -DUNICODE -DQT_LARGEFILE_SUPPORT -DWIN32 -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE -DQT_DLL -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_THREAD_SUPPORT  -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include\QtGui" -I "..\..\..\include" -I "$(QT4DIR)\include\ActiveQt" -I "tmp\moc\release_shared" -I "." -I"$(QT4DIR)\mkspecs\win32-msvc2005" StructureSynth\JavaScriptSupport\Debug.h -o tmp\moc\release_shared\moc_Debug.cpp
+</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">tmp\moc\release_shared\moc_Debug.cpp;%(Outputs)</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="StructureSynth\JavaScriptSupport\JavaScriptBuilder.h">
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">moc_Builder.cpp</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(QT4DIR)\bin\moc.exe -DNDEBUG -D_WINDOWS -DUNICODE -DQT_LARGEFILE_SUPPORT -DWIN32 -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE -DQT_DLL -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_THREAD_SUPPORT  -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include" -I "$(QT4DIR)\include\ActiveQt" -I "tmp\moc\debug_shared" -I "." -I"$(QT4DIR)\mkspecs\win32-msvc2005" StructureSynth\JavaScriptSupport\JavaScriptBuilder.h -o tmp\moc\debug_shared\moc_Builder.cpp
+</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">tmp\moc\debug_shared\moc_Builder.cpp;%(Outputs)</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">moc_Builder.cpp</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(QT4DIR)\bin\moc.exe -DNDEBUG -D_WINDOWS -DUNICODE -DQT_LARGEFILE_SUPPORT -DWIN32 -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE -DQT_DLL -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_THREAD_SUPPORT  -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include\QtGui" -I "..\..\..\include" -I "$(QT4DIR)\include\ActiveQt" -I "tmp\moc\release_shared" -I "." -I"$(QT4DIR)\mkspecs\win32-msvc2005" StructureSynth\JavaScriptSupport\JavaScriptBuilder.h -o tmp\moc\release_shared\moc_Builder.cpp
+</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">tmp\moc\release_shared\moc_Builder.cpp;%(Outputs)</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="StructureSynth\JavaScriptSupport\JavaScriptParser.h">
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </Command>
+    </CustomBuild>
+    <ClInclude Include="StructureSynth\Model\Action.h" />
+    <ClInclude Include="StructureSynth\Model\AmbiguousRule.h" />
+    <ClInclude Include="StructureSynth\Model\Builder.h" />
+    <ClInclude Include="StructureSynth\Model\ColorPool.h" />
+    <ClInclude Include="StructureSynth\Model\CustomRule.h" />
+    <ClInclude Include="StructureSynth\Model\ExecutionStack.h" />
+    <ClInclude Include="StructureSynth\Model\PrimitiveClass.h" />
+    <ClInclude Include="StructureSynth\Model\PrimitiveRule.h" />
+    <ClInclude Include="StructureSynth\Model\RandomStreams.h" />
+    <ClInclude Include="StructureSynth\Model\Rendering\ObjRenderer.h" />
+    <ClInclude Include="StructureSynth\Model\Rendering\OpenGLRenderer.h" />
+    <ClInclude Include="StructureSynth\Model\Rendering\Renderer.h" />
+    <ClInclude Include="StructureSynth\Model\Rendering\TemplateRenderer.h" />
+    <ClInclude Include="StructureSynth\Model\Rule.h" />
+    <ClInclude Include="StructureSynth\Model\RuleRef.h" />
+    <ClInclude Include="StructureSynth\Model\RuleSet.h" />
+    <ClInclude Include="StructureSynth\Model\State.h" />
+    <ClInclude Include="StructureSynth\Model\Transformation.h" />
+    <ClInclude Include="StructureSynth\Model\TransformationLoop.h" />
+    <ClInclude Include="StructureSynth\Parser\EisenParser.h" />
+    <ClInclude Include="StructureSynth\Parser\Preprocessor.h" />
+    <ClInclude Include="StructureSynth\Parser\Tokenizer.h" />
+    <ClInclude Include="SyntopiaCore\Exceptions\Exception.h" />
+    <ClInclude Include="SyntopiaCore\GLEngine\Box.h" />
+    <ClInclude Include="SyntopiaCore\GLEngine\Dot.h" />
+    <CustomBuild Include="SyntopiaCore\GLEngine\EngineWidget.h">
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">moc_EngineWidget.cpp</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(QT4DIR)\bin\moc.exe -DNDEBUG -D_WINDOWS -DUNICODE -DQT_LARGEFILE_SUPPORT -DWIN32 -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE -DQT_DLL -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_THREAD_SUPPORT  -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include" -I "$(QT4DIR)\include\ActiveQt" -I "tmp\moc\debug_release" -I "." -I"$(QT4DIR)\mkspecs\win32-msvc2005" SyntopiaCore/GLEngine/EngineWidget.h -o tmp\moc\release_shared\moc_EngineWidget.cpp
+</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'"> tmp\moc\release_shared\moc_EngineWidget.cpp;%(Outputs)</Outputs>
+    </CustomBuild>
+    <ClInclude Include="SyntopiaCore\GLEngine\Grid.h" />
+    <ClInclude Include="SyntopiaCore\GLEngine\Line.h" />
+    <ClInclude Include="SyntopiaCore\GLEngine\Mesh.h" />
+    <ClInclude Include="SyntopiaCore\GLEngine\Object3D.h" />
+    <ClInclude Include="SyntopiaCore\GLEngine\Raytracer\AtomicCounter.h" />
+    <ClInclude Include="SyntopiaCore\GLEngine\Raytracer\ProgressiveOutput.h" />
+    <ClInclude Include="SyntopiaCore\GLEngine\Raytracer\RayTracer.h" />
+    <ClInclude Include="SyntopiaCore\GLEngine\Raytracer\RenderThread.h" />
+    <ClInclude Include="SyntopiaCore\GLEngine\Raytracer\Sampler.h" />
+    <ClInclude Include="SyntopiaCore\GLEngine\Raytracer\VoxelStepper.h" />
+    <ClInclude Include="SyntopiaCore\GLEngine\RaytraceTriangle.h" />
+    <ClInclude Include="SyntopiaCore\GLEngine\Sphere.h" />
+    <ClInclude Include="SyntopiaCore\GLEngine\Triangle.h" />
+    <ClInclude Include="SyntopiaCore\Logging\ListWidgetLogger.h" />
+    <ClInclude Include="SyntopiaCore\Logging\Logging.h" />
+    <ClInclude Include="SyntopiaCore\Math\Matrix4.h" />
+    <ClInclude Include="SyntopiaCore\Math\Random.h" />
+    <ClInclude Include="SyntopiaCore\Math\Vector3.h" />
+    <ClInclude Include="SyntopiaCore\Misc\ColorUtils.h" />
+    <ClInclude Include="SyntopiaCore\Misc\MiniParser.h" />
+    <ClInclude Include="SyntopiaCore\Misc\Persistence.h" />
+    <ClInclude Include="SyntopiaCore\Misc\Version.h" />
+    <ClInclude Include="ThirdPartyCode\MersenneTwister\MersenneTwister.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="StructureSynth.qrc">
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">RCC StructureSynth.qrc</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(QT4DIR)\bin\rcc.exe -name StructureSynth StructureSynth.qrc -o tmp\rcc\debug_shared\qrc_StructureSynth.cpp
+</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(QT4DIR)\bin\rcc.exe;images\new.png;images\copy.png;images\cut.png;images\save.png;images\paste.png;images\open.png;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">tmp\rcc\debug_shared\qrc_StructureSynth.cpp;%(Outputs)</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">RCC StructureSynth.qrc</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(QT4DIR)\bin\rcc.exe -name StructureSynth StructureSynth.qrc -o tmp\rcc\release_shared\qrc_StructureSynth.cpp
+</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(QT4DIR)\bin\rcc.exe;images\new.png;images\copy.png;images\cut.png;images\save.png;images\paste.png;images\open.png;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">tmp\rcc\release_shared\qrc_StructureSynth.cpp;%(Outputs)</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="images\agt_internet.png" />
+    <Image Include="images\copy.png" />
+    <Image Include="images\cut.png" />
+    <Image Include="images\documentinfo.png" />
+    <Image Include="images\exit.png" />
+    <Image Include="images\fileclose.png" />
+    <Image Include="images\filesaveas.png" />
+    <Image Include="images\folder.png" />
+    <Image Include="images\mail_new.png" />
+    <Image Include="images\new.png" />
+    <Image Include="images\open.png" />
+    <Image Include="images\paste.png" />
+    <Image Include="images\render.png" />
+    <Image Include="images\save.png" />
+    <Image Include="images\structuresynth.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="structuresynth.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="bugs.txt" />
+    <Text Include="BuildProcedure.txt" />
+    <Text Include="changelog.txt" />
+    <Text Include="notes.txt" />
+    <Text Include="roadmap.txt" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

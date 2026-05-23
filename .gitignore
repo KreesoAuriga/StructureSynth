@@ -1,2 +1,7 @@
 **Zone.Identifier
 /.specstory/
+/tmp
+/Backup/
+/.vs
+*.idb
+*.pdb
