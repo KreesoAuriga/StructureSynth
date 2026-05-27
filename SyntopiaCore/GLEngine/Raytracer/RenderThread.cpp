@@ -18,6 +18,7 @@ namespace SyntopiaCore {
 
 			dofCenter = 0;
 			dofFalloff = 0;
+			exposure = 0;
 			sampler = 0;
 			terminated = false;
 			//filter = new GaussianFilter(0.75,1);
@@ -67,6 +68,7 @@ namespace SyntopiaCore {
 
 			dofCenter = other.dofCenter;
 			dofFalloff = other.dofFalloff;
+			exposure = other.exposure;
 
 			copy = true;
 
@@ -81,11 +83,13 @@ namespace SyntopiaCore {
 
 
 
-		double RenderThread::getAOStrength(Object3D* object, Vector3f objectNormal, Vector3f objectIntersection) {
+		double RenderThread::getAOStrength(Object3D* object, Vector3f objectNormal, Vector3f objectIntersection, Vector3f& emissiveContribution) {
 
+			emissiveContribution = Vector3f(0,0,0);
 			if (aoSamples == 0 || object==0) return 1.0;
 			double tests = 0;
 			double hits = 0;
+			Vector3f emissiveSum(0,0,0);
 			for (int ix = 0; ix < aoSamples*aoSamples; ix++) {
 
 				Vector3f random = sampler->getAODirection(rayNumber*aoSamples*aoSamples+ix);
@@ -97,21 +101,38 @@ namespace SyntopiaCore {
 				RayInfo ri;
 				ri.startPoint = objectIntersection;
 				ri.lineDirection = random;
-				bool occluded = false;
-				while (list != 0 && !occluded) { 
-					// check objects
+
+				double lengthToClosest = -1;
+				Object3D* occluder = 0;
+				RayInfo hitInfo;
+
+				while (list != 0) {
 					for (int i = 0; i < list->size(); i++) {
-						if (list->at(i) == object) continue; // self-shadow? 							
-						occluded = list->at(i)->intersectsRay(&ri);
-						if (ri.intersection < 1E-5) occluded = false;
-						if (occluded) break;								
+						if (list->at(i) == object) continue;
+						RayInfo testRi = ri;
+						if (!list->at(i)->intersectsRay(&testRi)) continue;
+						if (testRi.intersection < 1E-5) continue;
+						if ((testRi.intersection > 0) && ((testRi.intersection <= lengthToClosest) || (lengthToClosest == -1))) {
+							lengthToClosest = testRi.intersection;
+							occluder = list->at(i);
+							hitInfo = testRi;
+						}
 					}
-					if (!occluded) list = accelerator->advance(maxT); 
+					if (occluder != 0 && lengthToClosest < maxT) break;
+					list = accelerator->advance(maxT);
 				}
-				double weight = 1.0; // Vector3f::dot(random, objectNormal);
-				if (occluded) hits+=weight;
-				tests += weight;			
+
+				double weight = 1.0;
+				if (occluder != 0) {
+					hits += weight;
+					double intensity = occluder->getPrimitiveClass()->emissiveIntensity;
+					if (intensity > 0) {
+						emissiveSum = emissiveSum + Vector3f(hitInfo.color[0], hitInfo.color[1], hitInfo.color[2]) * intensity;
+					}
+				}
+				tests += weight;
 			}
+			if (tests > 0) emissiveContribution = emissiveSum / tests;
 			return 1-hits/tests;
 		}
 
@@ -312,8 +333,9 @@ namespace SyntopiaCore {
 
 				// -- Ambient light
 				double aoStrength = 1.0;
+				Vector3f emissiveAO(0,0,0);
 				// We will only check for AO at first intersection...
-				if (level == 0) aoStrength = getAOStrength(bestObj, foundNormal, iPoint);
+				if (level == 0) aoStrength = getAOStrength(bestObj, foundNormal, iPoint, emissiveAO);
 
 				double ambient = bestObj->getPrimitiveClass()->ambient*aoStrength;
 				light += ambient; 
@@ -378,6 +400,10 @@ namespace SyntopiaCore {
 					foundColor[1] += albedo[1] * emissiveIntensity;
 					foundColor[2] += albedo[2] * emissiveIntensity;
 				}
+
+				foundColor[0] += emissiveAO.x();
+				foundColor[1] += emissiveAO.y();
+				foundColor[2] += emissiveAO.z();
 
 				color =  Vector3f(foundColor[0],foundColor[1],foundColor[2]);
 				return color;

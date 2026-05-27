@@ -185,6 +185,7 @@ namespace SyntopiaCore {
 			rt.aaSamples=abs(rt.aaSamples);
 			rt.setCounters(&nextUnit, &completedUnits, maxUnits);
 			progressiveOutput =  new ProgressiveOutput(w,h);
+			progressiveOutput->setExposure(rt.exposure);
 			rt.progressiveOutput = progressiveOutput;
 			if (progressiveRender) {
 				rt.setTask(RenderThread::RaytraceProgressive);	
@@ -260,6 +261,9 @@ namespace SyntopiaCore {
 				MiniParser(value, ',').getFloat(rt.lightPos.x()).getFloat(rt.lightPos.y()).getFloat(rt.lightPos.z());
 				INFO(QString("Light position: %1, %2, %3").arg(rt.lightPos.x())
 					  .arg(rt.lightPos.y()).arg(rt.lightPos.z()));
+			} else if (param == "exposure") {
+				MiniParser(value, ',').getDouble(rt.exposure);
+				INFO(QString("Exposure: %1").arg(rt.exposure));
 			} else {
 				WARNING("Unknown parameter: " + param);
 			}

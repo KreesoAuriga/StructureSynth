@@ -31,7 +31,7 @@ namespace SyntopiaCore {
 			Vector3f rayCastPixel(float x, float y);
 			void setTerminated(bool value) { terminated = value; }
 			void seed(int value) { rg.setSeed(value); };
-			double getAOStrength(Object3D* object, Vector3f objectNormal, Vector3f objectIntersection);
+			double getAOStrength(Object3D* object, Vector3f objectNormal, Vector3f objectIntersection, Vector3f& emissiveContribution);
 			Vector3f rayCast(Vector3f startPoint, Vector3f direction, Object3D* excludeThis, int level = 0);
 
 		private:
@@ -68,6 +68,7 @@ namespace SyntopiaCore {
 			bool useShadows;
 			double dofCenter;
 			double dofFalloff;
+			double exposure;
 
 			Math::RandomNumberGenerator rg;
 
