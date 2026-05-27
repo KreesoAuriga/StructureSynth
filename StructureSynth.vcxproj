@@ -46,15 +46,15 @@
     <OutDir>debug\</OutDir>
     <IntDir>tmp\obj\debug_shared\</IntDir>
     <IgnoreImportLibrary>true</IgnoreImportLibrary>
-    <IncludePath>T:\Dev\freeglut-2.8.1\include\GL;$(IncludePath)</IncludePath>
-    <LibraryPath>T:\Dev\freeglut-2.8.1\lib;$(LibraryPath)</LibraryPath>
+    <IncludePath>$(FREEGLUT281DIR)\include\GL;$(IncludePath)</IncludePath>
+    <LibraryPath>$(FREEGLUT281DIR)\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <OutDir>release\</OutDir>
     <IntDir>tmp\obj\release_shared\</IntDir>
     <IgnoreImportLibrary>true</IgnoreImportLibrary>
-    <IncludePath>T:\Dev\freeglut-2.8.1\include\GL;$(IncludePath)</IncludePath>
-    <LibraryPath>T:\Dev\freeglut-2.8.1\lib;$(VC_LibraryPath_x86);$(WindowsSDK_LibraryPath_x86)</LibraryPath>
+    <IncludePath>$(FREEGLUT281DIR)\include\GL;$(IncludePath)</IncludePath>
+    <LibraryPath>$(FREEGLUT281DIR)\lib;$(VC_LibraryPath_x86);$(WindowsSDK_LibraryPath_x86)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <Midl>

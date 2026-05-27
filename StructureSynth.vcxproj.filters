@@ -482,7 +482,4 @@
       <Filter>StructureSynth\JavaScriptSupport</Filter>
     </CustomBuild>
   </ItemGroup>
-  <ItemGroup>
-    <None Include="run_moc_debug.bat" />
-  </ItemGroup>
 </Project>
