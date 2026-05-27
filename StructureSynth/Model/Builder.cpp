@@ -260,6 +260,8 @@ namespace StructureSynth {
 							MiniParser(param, ',').getDouble(pc->ambient).getDouble(pc->diffuse).getDouble(pc->specular);
 							INFO(QString("Lightning for %1 set to: ambient: %1, diffuse: %2, specular: %3")
 								.arg(classID).arg(pc->ambient).arg(pc->diffuse).arg(pc->specular));
+						} else if (prop == "emissiveintensity") {
+							MiniParser(param, ',').getDouble(pc->emissiveIntensity);
 						} else {					
 							raytracerCommands.append(GLEngine::Command(c,param));
 						}
@@ -274,6 +276,8 @@ namespace StructureSynth {
 					} else if (prop == "phong") {
 						MiniParser(param, ',').getDouble(pc->ambient).getDouble(pc->diffuse).getDouble(pc->specular);
 						INFO(QString("Default lightning set to: ambient: %1, diffuse: %2, specular: %3").arg(pc->ambient).arg(pc->diffuse).arg(pc->specular));
+					} else if (prop == "emissiveintensity") {
+						MiniParser(param, ',').getDouble(pc->emissiveIntensity);
 					} else {					
 						raytracerCommands.append(GLEngine::Command(c,param));
 					}

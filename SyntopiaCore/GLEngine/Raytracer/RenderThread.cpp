@@ -344,6 +344,7 @@ namespace SyntopiaCore {
 				if (useShadows && inShadow) light=ambient; // drop-shadow strength (only ambient light...)
 				if (light < 0) light = 0;
 
+				GLfloat albedo[3] = { foundColor[0], foundColor[1], foundColor[2] };
 				foundColor[0] = foundColor[0]*light;
 				foundColor[1] = foundColor[1]*light;
 				foundColor[2] = foundColor[2]*light;
@@ -369,6 +370,13 @@ namespace SyntopiaCore {
 					foundColor[1] = foundColor[1]*(1-reflection) + color.y()*reflection;
 					foundColor[2] = foundColor[2]*(1-reflection) + color.z()*reflection;
 
+				}
+
+				double emissiveIntensity = bestObj->getPrimitiveClass()->emissiveIntensity;
+				if (emissiveIntensity > 0) {
+					foundColor[0] += albedo[0] * emissiveIntensity;
+					foundColor[1] += albedo[1] * emissiveIntensity;
+					foundColor[2] += albedo[2] * emissiveIntensity;
 				}
 
 				color =  Vector3f(foundColor[0],foundColor[1],foundColor[2]);
