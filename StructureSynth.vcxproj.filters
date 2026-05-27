@@ -79,6 +79,9 @@
     <ClCompile Include="tmp\moc\release_shared\moc_EngineWidget.cpp">
       <Filter>SyntopiaCore\GLEngine</Filter>
     </ClCompile>
+    <ClCompile Include="tmp\moc\debug_shared\moc_EngineWidget.cpp">
+      <Filter>SyntopiaCore\GLEngine</Filter>
+    </ClCompile>
     <ClCompile Include="SyntopiaCore\GLEngine\Object3D.cpp">
       <Filter>SyntopiaCore\GLEngine</Filter>
     </ClCompile>

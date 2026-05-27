@@ -43,14 +43,14 @@
     <_ProjectFileVersion>17.0.36220.23</_ProjectFileVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-    <OutDir>.\</OutDir>
+    <OutDir>debug\</OutDir>
     <IntDir>tmp\obj\debug_shared\</IntDir>
     <IgnoreImportLibrary>true</IgnoreImportLibrary>
     <IncludePath>T:\Dev\freeglut-2.8.1\include\GL;$(IncludePath)</IncludePath>
     <LibraryPath>T:\Dev\freeglut-2.8.1\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
-    <OutDir>.\</OutDir>
+    <OutDir>release\</OutDir>
     <IntDir>tmp\obj\release_shared\</IntDir>
     <IgnoreImportLibrary>true</IgnoreImportLibrary>
     <IncludePath>T:\Dev\freeglut-2.8.1\include\GL;$(IncludePath)</IncludePath>
@@ -86,13 +86,14 @@
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>QtScriptd4.lib;opengl32.lib;glu32.lib;gdi32.lib;user32.lib;qtmaind.lib;QtGuid4.lib;QtCored4.lib;QtOpenGLd4.lib;QtXmld4.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>QtScript4.lib;opengl32.lib;glu32.lib;gdi32.lib;user32.lib;shell32.lib;QtGui4.lib;QtCore4.lib;QtOpenGL4.lib;QtXml4.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>debug\StructureSynth.exe</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <AdditionalLibraryDirectories>$(QT4DIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <ProgramDatabaseFile />
       <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
       <DataExecutionPrevention />
     </Link>
@@ -131,13 +132,14 @@
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>QtScript4.lib;opengl32.lib;glu32.lib;gdi32.lib;user32.lib;qtmain.lib;QtGui4.lib;QtCore4.lib;QtOpenGL4.lib;QtXml4.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>QtScript4.lib;opengl32.lib;glu32.lib;gdi32.lib;user32.lib;shell32.lib;QtGui4.lib;QtCore4.lib;QtOpenGL4.lib;QtXml4.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>release\StructureSynth.exe</OutputFile>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <AdditionalLibraryDirectories>$(QT4DIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>false</GenerateDebugInformation>
       <ProgramDatabaseFile />
       <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
       <DataExecutionPrevention />
     </Link>
@@ -212,7 +214,12 @@
     <ClCompile Include="tmp\moc\release_shared\moc_Debug.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="tmp\moc\release_shared\moc_EngineWidget.cpp" />
+    <ClCompile Include="tmp\moc\debug_shared\moc_EngineWidget.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="tmp\moc\release_shared\moc_EngineWidget.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="tmp\moc\release_shared\moc_MainWindow.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
     </ClCompile>
@@ -310,10 +317,14 @@
     <ClInclude Include="SyntopiaCore\GLEngine\Box.h" />
     <ClInclude Include="SyntopiaCore\GLEngine\Dot.h" />
     <CustomBuild Include="SyntopiaCore\GLEngine\EngineWidget.h">
-      <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">moc_EngineWidget.cpp</Message>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(QT4DIR)\bin\moc.exe -DNDEBUG -D_WINDOWS -DUNICODE -DQT_LARGEFILE_SUPPORT -DWIN32 -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE -DQT_DLL -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_THREAD_SUPPORT  -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include" -I "$(QT4DIR)\include\ActiveQt" -I "tmp\moc\debug_release" -I "." -I"$(QT4DIR)\mkspecs\win32-msvc2005" SyntopiaCore/GLEngine/EngineWidget.h -o tmp\moc\release_shared\moc_EngineWidget.cpp
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">moc_EngineWidget.cpp</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(QT4DIR)\bin\moc.exe -DNDEBUG -D_WINDOWS -DUNICODE -DQT_LARGEFILE_SUPPORT -DWIN32 -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE -DQT_DLL -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_THREAD_SUPPORT  -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include" -I "$(QT4DIR)\include\ActiveQt" -I "tmp\moc\debug_shared" -I "." -I"$(QT4DIR)\mkspecs\win32-msvc2005" SyntopiaCore/GLEngine/EngineWidget.h -o tmp\moc\debug_shared\moc_EngineWidget.cpp
 </Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'"> tmp\moc\release_shared\moc_EngineWidget.cpp;%(Outputs)</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">tmp\moc\debug_shared\moc_EngineWidget.cpp;%(Outputs)</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">moc_EngineWidget.cpp</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(QT4DIR)\bin\moc.exe -DNDEBUG -D_WINDOWS -DUNICODE -DQT_LARGEFILE_SUPPORT -DWIN32 -D_CRT_SECURE_NO_DEPRECATE -D_CRT_NONSTDC_NO_DEPRECATE -DQT_DLL -DQT_NO_DEBUG -DQT_GUI_LIB -DQT_CORE_LIB -DQT_THREAD_SUPPORT  -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtCore" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include\QtGui" -I "$(QT4DIR)\include" -I "$(QT4DIR)\include\ActiveQt" -I "tmp\moc\release_shared" -I "." -I"$(QT4DIR)\mkspecs\win32-msvc2005" SyntopiaCore/GLEngine/EngineWidget.h -o tmp\moc\release_shared\moc_EngineWidget.cpp
+</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">tmp\moc\release_shared\moc_EngineWidget.cpp;%(Outputs)</Outputs>
     </CustomBuild>
     <ClInclude Include="SyntopiaCore\GLEngine\Grid.h" />
     <ClInclude Include="SyntopiaCore\GLEngine\Line.h" />
